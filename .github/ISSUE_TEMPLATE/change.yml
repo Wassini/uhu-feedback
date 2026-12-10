@@ -7,45 +7,14 @@ body:
       value: |
         Thank you for your idea. Please write in English, and one idea per request.
         Everything here is public, so leave out names, e-mail addresses and other personal details.
-  - type: dropdown
+  - type: input
     id: app
     attributes:
       label: App or game
-      description: Which one is the idea for?
-      options:
-        # apps:start
-        - "Alcymix (alcymix)"
-        - "Swarm (swarm)"
-        - "Love Horses (lovehorses)"
-        - "Turbo Garage (racer)"
-        - "The Art Maze (maze)"
-        - "Sudoku (sudoku)"
-        - "Nonogram (nonogram)"
-        - "Pieces (pieces)"
-        - "Sprouts (sprouts)"
-        - "Laser (laser)"
-        - "Chess Solitaire (skakkabale)"
-        - "Chess Puzzle (chesspuzzle)"
-        - "Checkmate (checkmate)"
-        - "Word Grid (wordgrid)"
-        - "Word Search (wordsearch)"
-        - "Word Wheel (wordwheel)"
-        - "Dots and Boxes (boxes)"
-        - "Casino (kasino)"
-        - "Whist (whist)"
-        - "Olsen (olsen)"
-        - "Hearts (hjerterfri)"
-        - "Solitaire (kabale)"
-        - "Hero Solitaire (herosolitaire)"
-        - "Tilt Ball (kugletilt)"
-        - "Song workshop (studio)"
-        - "Guitar trainer (guitar)"
-        - "Rhythm box (rytmeboks)"
-        - "Drum looper (looper)"
-        - "Badminton: clock and statistics (badminton)"
-        - "Score counter (score)"
-        - "The site itself: front page and overviews (site)"
-        # apps:end
+      # apps:start
+      description: "Filled in when you come from uhu.dk. Otherwise write its name: Alcymix, Swarm, Love Horses, Turbo Garage, The Art Maze, Sudoku, Nonogram, Pieces, Sprouts, Laser, Chess Solitaire, Chess Puzzle, Checkmate, Word Grid, Word Search, Word Wheel, Dots and Boxes, Casino, Whist, Olsen, Hearts, Solitaire, Hero Solitaire, Tilt Ball, Song workshop, Guitar trainer, Rhythm box, Drum looper, Badminton: clock and statistics, Score counter, The site itself: front page and overviews."
+      # apps:end
+      placeholder: Turbo Garage (racer)
     validations:
       required: true
   - type: textarea

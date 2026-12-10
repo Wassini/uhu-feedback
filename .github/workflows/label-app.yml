@@ -1,4 +1,5 @@
-# Puts the app's label on an issue: "app: racer" for "Turbo Garage (racer)" in the form's "App or game".
+# Puts the app's label on an issue: "app: racer" for "Turbo Garage (racer)" in the form's "App or game", or for
+# "Turbo Garage" or "racer" written there by hand (scripts/find-app.cjs).
 # The forms put "bug" or "change request" on by themselves. Runs when an issue is opened or its text is edited,
 # so a changed answer moves the label too.
 name: Label the app
@@ -17,10 +18,10 @@ jobs:
         with:
           script: |
             const apps = require('./apps.json');
+            const { findApp, answerIn } = require('./scripts/find-app.cjs');
             const issue = context.payload.issue;
-            const m = (issue.body || '').match(/^### App or game\s*\n+\s*(.+?)\s*$/m);
-            const id = m && (m[1].match(/\(([a-z0-9-]+)\)$/) || [])[1];
-            if (!id || !apps.some(a => a.id === id)) { core.info('No known app in the issue.'); return; }
+            const id = findApp(apps, answerIn(issue.body));
+            if (!id) { core.info('No known app in the issue.'); return; }
             const want = `app: ${id}`;
             const has = issue.labels.map(l => l.name);
             for (const name of has.filter(n => n.startsWith('app: ') && n !== want)) {
