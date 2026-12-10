@@ -1,0 +1,31 @@
+# Puts the app's label on an issue: "app: racer" for "Turbo Garage (racer)" in the form's "App or game".
+# The forms put "bug" or "change request" on by themselves. Runs when an issue is opened or its text is edited,
+# so a changed answer moves the label too.
+name: Label the app
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+  contents: read
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const apps = require('./apps.json');
+            const issue = context.payload.issue;
+            const m = (issue.body || '').match(/^### App or game\s*\n+\s*(.+?)\s*$/m);
+            const id = m && (m[1].match(/\(([a-z0-9-]+)\)$/) || [])[1];
+            if (!id || !apps.some(a => a.id === id)) { core.info('No known app in the issue.'); return; }
+            const want = `app: ${id}`;
+            const has = issue.labels.map(l => l.name);
+            for (const name of has.filter(n => n.startsWith('app: ') && n !== want)) {
+              await github.rest.issues.removeLabel({ ...context.repo, issue_number: issue.number, name });
+            }
+            if (!has.includes(want)) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: [want] });
+            }

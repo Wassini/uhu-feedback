@@ -1,0 +1,48 @@
+# When apps.json changes: the forms' "App or game" lists are written from it (scripts/sync.mjs) and committed, and
+# every app gets its label ("app: racer"), with "bug" and "change request". Labels are only added or updated, never
+# removed: an app taken off the list keeps its label, so its old issues keep theirs.
+name: Sync apps and labels
+on:
+  push:
+    branches: [main]
+    paths: [apps.json, scripts/**, .github/ISSUE_TEMPLATE/**, .github/workflows/sync.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write the lists in the forms
+        run: |
+          node scripts/sync.mjs
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Forms: the list of apps from apps.json"
+            git push
+          fi
+      - name: Make the labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const apps = require('./apps.json');
+            const labels = [
+              { name: 'bug', color: 'd73a4a', description: 'Something does not work as it should' },
+              { name: 'change request', color: '0e8a16', description: 'An idea for something new or different' },
+              ...apps.map(a => ({ name: `app: ${a.id}`, color: 'c5def5', description: `${a.name} (uhu.dk/${a.id === 'site' ? '' : a.id + '/'})`.slice(0, 100) })),
+            ];
+            const have = await github.paginate(github.rest.issues.listLabelsForRepo, { ...context.repo, per_page: 100 });
+            for (const l of labels) {
+              const old = have.find(h => h.name.toLowerCase() === l.name.toLowerCase());
+              if (!old) { await github.rest.issues.createLabel({ ...context.repo, ...l }); core.info(`Made ${l.name}`); }
+              else if (old.color !== l.color || (old.description || '') !== l.description) {
+                await github.rest.issues.updateLabel({ ...context.repo, name: old.name, color: l.color, description: l.description });
+                core.info(`Updated ${l.name}`);
+              }
+            }

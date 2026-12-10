@@ -1,0 +1,67 @@
+name: Change request
+description: An idea for something new, or for something that could work differently.
+labels: ["change request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your idea. Please write in English, and one idea per request.
+        Everything here is public, so leave out names, e-mail addresses and other personal details.
+  - type: dropdown
+    id: app
+    attributes:
+      label: App or game
+      description: Which one is the idea for?
+      options:
+        # apps:start
+        - "Alcymix (alcymix)"
+        - "Swarm (swarm)"
+        - "Love Horses (lovehorses)"
+        - "Turbo Garage (racer)"
+        - "The Art Maze (maze)"
+        - "Sudoku (sudoku)"
+        - "Nonogram (nonogram)"
+        - "Pieces (pieces)"
+        - "Sprouts (sprouts)"
+        - "Laser (laser)"
+        - "Chess Solitaire (skakkabale)"
+        - "Chess Puzzle (chesspuzzle)"
+        - "Checkmate (checkmate)"
+        - "Word Grid (wordgrid)"
+        - "Word Search (wordsearch)"
+        - "Word Wheel (wordwheel)"
+        - "Dots and Boxes (boxes)"
+        - "Casino (kasino)"
+        - "Whist (whist)"
+        - "Olsen (olsen)"
+        - "Hearts (hjerterfri)"
+        - "Solitaire (kabale)"
+        - "Hero Solitaire (herosolitaire)"
+        - "Tilt Ball (kugletilt)"
+        - "Song workshop (studio)"
+        - "Guitar trainer (guitar)"
+        - "Rhythm box (rytmeboks)"
+        - "Drum looper (looper)"
+        - "Badminton: clock and statistics (badminton)"
+        - "Score counter (score)"
+        - "The site itself: front page and overviews (site)"
+        # apps:end
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What should be new or different?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: What would it make easier, or more fun?
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Drawings, screenshots or examples from elsewhere are welcome.
