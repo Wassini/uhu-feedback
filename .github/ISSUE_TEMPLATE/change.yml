@@ -12,7 +12,7 @@ body:
     attributes:
       label: App or game
       # apps:start
-      description: "Filled in when you come from uhu.dk. Otherwise write its name: Alcymix, Swarm, Garden War, Love Horses, Turbo Garage, The Art Maze, Sudoku, Nonogram, Pieces, Sprouts, Laser, Chess Solitaire, Chess Puzzle, Checkmate, Word Grid, Word Search, Word Wheel, Dots and Boxes, Casino, Whist, Olsen, Hearts, Solitaire, Hero Solitaire, Tilt Ball, Song workshop, Guitar trainer, Rhythm box, Drum looper, Badminton: clock and statistics, Score counter, The site itself: front page and overviews."
+      description: "Filled in when you come from uhu.dk. Otherwise write its name: Alcymix, Swarm, Garden War, The Cabinetmaker, Love Horses, Turbo Garage, The Art Maze, Sudoku, Nonogram, Pieces, Sprouts, Laser, Chess Solitaire, Chess Puzzle, Checkmate, Word Grid, Word Search, Word Wheel, Dots and Boxes, Casino, Whist, Olsen, Hearts, Solitaire, Hero Solitaire, Tilt Ball, Song workshop, Guitar trainer, Rhythm box, Drum looper, Badminton: clock and statistics, Score counter, The site itself: front page and overviews."
       # apps:end
       placeholder: Turbo Garage (racer)
     validations:
