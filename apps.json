@@ -30,6 +30,7 @@
   { "id": "jokerpoker", "name": "Joker Poker" },
   { "id": "pokersquares", "name": "Poker Squares" },
   { "id": "slotmachine", "name": "One-armed Bandit" },
+  { "id": "slots", "name": "Slot Machine" },
   { "id": "keno", "name": "Keno" },
   { "id": "kabale", "name": "Solitaire" },
   { "id": "herosolitaire", "name": "Hero Solitaire" },
