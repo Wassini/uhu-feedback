@@ -27,6 +27,7 @@
   { "id": "threecardpoker", "name": "Three Card Poker" },
   { "id": "videopoker", "name": "Video poker" },
   { "id": "pokersquares", "name": "Poker Squares" },
+  { "id": "slotmachine", "name": "One-armed Bandit" },
   { "id": "kabale", "name": "Solitaire" },
   { "id": "herosolitaire", "name": "Hero Solitaire" },
   { "id": "kugletilt", "name": "Tilt Ball" },
