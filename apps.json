@@ -26,6 +26,8 @@
   { "id": "baccarat", "name": "Baccarat" },
   { "id": "threecardpoker", "name": "Three Card Poker" },
   { "id": "videopoker", "name": "Video poker" },
+  { "id": "deuceswild", "name": "Deuces Wild" },
+  { "id": "jokerpoker", "name": "Joker Poker" },
   { "id": "pokersquares", "name": "Poker Squares" },
   { "id": "slotmachine", "name": "One-armed Bandit" },
   { "id": "kabale", "name": "Solitaire" },
