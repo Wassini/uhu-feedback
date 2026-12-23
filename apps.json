@@ -23,6 +23,7 @@
   { "id": "olsen", "name": "Olsen" },
   { "id": "hjerterfri", "name": "Hearts" },
   { "id": "blackjack", "name": "Blackjack" },
+  { "id": "baccarat", "name": "Baccarat" },
   { "id": "kabale", "name": "Solitaire" },
   { "id": "herosolitaire", "name": "Hero Solitaire" },
   { "id": "kugletilt", "name": "Tilt Ball" },
