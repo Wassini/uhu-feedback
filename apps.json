@@ -33,6 +33,7 @@
   { "id": "slots", "name": "Neon Star" },
   { "id": "keno", "name": "Keno" },
   { "id": "speakeasy", "name": "The Speakeasy" },
+  { "id": "nautilus", "name": "Nautilus" },
   { "id": "kabale", "name": "Solitaire" },
   { "id": "herosolitaire", "name": "Hero Solitaire" },
   { "id": "kugletilt", "name": "Tilt Ball" },
