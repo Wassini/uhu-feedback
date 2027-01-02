@@ -17,6 +17,7 @@
   { "id": "skakkabale", "name": "Chess Solitaire" },
   { "id": "chesspuzzle", "name": "Chess Puzzle" },
   { "id": "checkmate", "name": "Checkmate" },
+  { "id": "crazychess", "name": "Crazy Chess" },
   { "id": "wordgrid", "name": "Word Grid" },
   { "id": "wordsearch", "name": "Word Search" },
   { "id": "wordwheel", "name": "Word Wheel" },
